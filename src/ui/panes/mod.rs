@@ -14,6 +14,7 @@ use header::HeaderPane;
 use lyrics::LyricsPane;
 use playlists::PlaylistsPane;
 use progress_bar::ProgressBarPane;
+use downloads::DownloadsPane;
 use property::PropertyPane;
 use queue::QueuePane;
 use ratatui::{
@@ -78,6 +79,7 @@ pub mod logs;
 pub mod lyrics;
 pub mod playlists;
 pub mod progress_bar;
+pub mod downloads;
 pub mod property;
 pub mod queue;
 pub mod search;
@@ -95,6 +97,7 @@ pub enum Panes<'pane_ref, 'pane> {
     AlbumArtists(&'pane_ref mut TagBrowserPane),
     Albums(&'pane_ref mut AlbumsPane),
     Playlists(&'pane_ref mut PlaylistsPane),
+    Downloads(&'pane_ref mut DownloadsPane),
     Search(&'pane_ref mut SearchPane),
     AlbumArt(&'pane_ref mut AlbumArtPane),
     Lyrics(&'pane_ref mut LyricsPane),
@@ -123,6 +126,7 @@ pub struct PaneContainer<'panes> {
     pub artists: TagBrowserPane,
     pub album_artists: TagBrowserPane,
     pub playlists: PlaylistsPane,
+    pub downloads: DownloadsPane,
     pub search: SearchPane,
     pub album_art: AlbumArtPane,
     pub lyrics: LyricsPane,
@@ -146,6 +150,7 @@ impl<'panes> PaneContainer<'panes> {
             artists: TagBrowserPane::new(Tag::Artist, PaneType::Artists, None, ctx),
             album_artists: TagBrowserPane::new(Tag::AlbumArtist, PaneType::AlbumArtists, None, ctx),
             playlists: PlaylistsPane::new(ctx),
+            downloads: DownloadsPane::new(ctx),
             search: SearchPane::new(ctx),
             album_art: AlbumArtPane::new(ctx),
             lyrics: LyricsPane::new(ctx),
@@ -200,6 +205,7 @@ impl<'panes> PaneContainer<'panes> {
             PaneType::AlbumArtists => Ok(Panes::AlbumArtists(&mut self.album_artists)),
             PaneType::Albums => Ok(Panes::Albums(&mut self.albums)),
             PaneType::Playlists => Ok(Panes::Playlists(&mut self.playlists)),
+            PaneType::Downloads => Ok(Panes::Downloads(&mut self.downloads)),
             PaneType::Search => Ok(Panes::Search(&mut self.search)),
             PaneType::AlbumArt => Ok(Panes::AlbumArt(&mut self.album_art)),
             PaneType::Lyrics => Ok(Panes::Lyrics(&mut self.lyrics)),
@@ -238,6 +244,7 @@ macro_rules! pane_call {
             Panes::AlbumArtists(s) => s.$fn($($param),+),
             Panes::Albums(s) => s.$fn($($param),+),
             Panes::Playlists(s) => s.$fn($($param),+),
+            Panes::Downloads(s) => s.$fn($($param),+),
             Panes::Search(s) => s.$fn($($param),+),
             Panes::AlbumArt(s) => s.$fn($($param),+),
             Panes::Lyrics(s) => s.$fn($($param),+),

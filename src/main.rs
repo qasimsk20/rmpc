@@ -44,9 +44,11 @@ mod tests {
 mod config;
 mod core;
 mod ctx;
+mod metadata;
 mod mpd;
 mod shared;
 mod ui;
+mod youtube;
 
 fn main() -> Result<()> {
     let mut args = Args::parse();
